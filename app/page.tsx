@@ -1,65 +1,316 @@
-import Image from "next/image";
-
+// app/page.jsx
+"use client";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { Lightbulb, TrendingUp, Users, Calendar, Star,MessageCircle,BookOpen, Brain, Target  } from "lucide-react";
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <main className="min-h-screen bg-linear-to-br from-blue-50 to-indigo-100 text-gray-800">
+      {/* Navbar */}
+     
+     <motion.nav
+  initial={{ y: -80, opacity: 0 }}
+  animate={{ y: 0, opacity: 1 }}
+  transition={{ duration: 0.6, ease: "easeOut" }}
+     className="flex justify-between items-center px-4 md:px-8 py-3 md:py-2 bg-white/90 backdrop-blur-md shadow-md fixed w-full z-50">
+
+  {/* LOGO + NAME */}
+  <div className="flex items-center gap-3 ml-5">
+    
+    {/* Logo Box */}
+    <motion.div
+  initial={{ scale: 0 }}
+  animate={{ scale: 1 }}
+  transition={{ duration: 0.4, delay: 0.3 }}
+    className="w-10 h-10 flex items-center justify-center bg-blue-900 text-white font-bold rounded-lg shadow">
+      C
+    </motion.div>
+
+    {/* Academy Name */}
+    <motion.div
+  initial={{ x: -20, opacity: 0 }}
+  animate={{ x: 0, opacity: 1 }}
+  transition={{ duration: 0.5, delay: 0.4 }}
+>
+      <h1 className="text-lg md:text-3xl font-bold text-blue-900 leading-none">
+        C Square
+      </h1>
+      <p className="text-[10px] md:text-sm text-gray-500 leading-none">
+        Learning Academy
+      </p>
+    </motion.div>
+  </div>
+
+  {/* MENU */}
+  <motion.div
+  initial={{ x: 50, opacity: 0 }}
+  animate={{ x: 0, opacity: 1 }}
+  transition={{ duration: 0.5, delay: 0.5 }} className="flex items-center gap-2 md:gap-6">
+<a href="https://wa.me/919400815389" target="_blank">
+  <motion.button
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.95 }} className="flex items-center gap-1 md:gap-2 bg-green-500 text-white px-3 md:px-6 py-2 rounded-full text-xs md:text-base">
+    
+    <MessageCircle size={18} />
+    
+    Chat on WhatsApp
+  </motion.button>
+</a>
+
+  {/* BUTTON */}
+  <a href="/enquiry">
+    <motion.button
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.95 }} className="bg-gradient-to-r from-blue-900 to-indigo-600 text-white px-3 md:px-5 py-2 rounded-full text-xs md:text-base">
+      Enquire
+    </motion.button>
+  </a>
+  </motion.div>
+
+</motion.nav>
+
+      {/* Hero Section */}
+       {/* HERO SECTION */}
+     <motion.section
+  initial={{ opacity: 0, scale: 1.02 }}
+  animate={{ opacity: 1, scale: 1 }}
+  transition={{ duration: 0.8 }} className="relative flex items-center justify-center md:justify-start min-h-screen px-4 md:px-16 pt-20 md:pt-28">
+
+  {/* Background Image */}
+  <div
+    className="absolute inset-0 bg-cover bg-[position:60%_center] md:bg-center"
+    style={{ backgroundImage: "url('/hero.png')" }}
+  ></div>
+
+  {/* Overlay */}
+  <div className="absolute inset-0 bg-black/20 md:bg-black/10"></div>
+
+  {/* CONTENT */}
+<motion.div
+  initial={{ y: 40, opacity: 0 }}
+  animate={{ y: 0, opacity: 1 }}
+  transition={{ duration: 0.8, delay: 0.3 }} className="relative z-10 max-w-xl mx-auto md:mx-0 text-center md:text-left">
+
+    {/* Heading */}
+    <motion.h1
+  initial={{ y: 30, opacity: 0 }}
+  animate={{ y: 0, opacity: 1 }}
+  transition={{ duration: 0.6, delay: 0.4 }} className="text-3xl md:text-6xl font-bold leading-tight">
+
+      {/* Mobile = white | Desktop = colored */}
+      <span className="text-white md:text-blue-900 md:[text-shadow:2px_2px_0px_white] ">
+        MATHS &
+      </span><br />
+
+      <span className="text-white md:text-green-900 md:[text-shadow:2px_2px_0px_white] ">
+        SCIENCE
+      </span><br />
+
+      <span className="text-white md:text-blue-900  md:[text-shadow:2px_2px_0px_black] text-lg md:text-3xl">
+        FOUNDATION CLASSES
+      </span>
+
+    </motion.h1>
+
+    {/* Subtext */}
+    <p className="mt-3 text-sm md:text-xl font-semibold text-white md:text-yellow-300  md:[text-shadow:1px_1px_0px_black]">
+      Strong Basics. Bright Futures.
+     
+    </p>
+
+    {/* Features */}
+    <div className="mt-4 space-y-2 flex flex-col items-center md:items-start ">
+      {[
+        "Concept Clarity",
+        "Regular Practice",
+        "Weekly Tests",
+        "Personal Attention",
+        "Better Results",
+      ].map((item, index) => (
+       <motion.p
+    
+    initial={{ x: -20, opacity: 0 }}
+    animate={{ x: 0, opacity: 1 }}
+    transition={{ delay: 0.6 + index * 0.1 }} 
+    key={index} className="text-sm md:text-lg font-bold text-white  bg-black/40  inline-block px-3 py-1 rounded">
+          • {item}
+          
+        </motion.p>
+      ))}
+      
     </div>
+
+    {/* Button */}
+    <Link href="/enquiry">
+      <motion.button
+  initial={{ opacity: 0, y: 40 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true, amount: 0.5 }}
+  transition={{ duration: 0.6 }}
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.95 }}
+  className="mt-5 bg-blue-900 text-white px-5 md:px-6 py-2.5 md:py-3 text-sm md:text-base rounded-full shadow-lg mx-auto md:mx-0 block">
+        Enquire Now
+      </motion.button>
+    </Link>
+      <div className="absolute inset-0 rounded-lg bg-gray-100/20 lg:hidden"></div>
+
+  </motion.div>
+
+</motion.section>
+      {/* BOTTOM BADGES */}
+      <section className="px-6 md:px-16 -mt-0 relative z-20">
+  <motion.div
+  initial={{ opacity: 0 }}
+  whileInView={{ opacity: 1 }}
+   viewport={{ once: false, amount: 0.2 }}
+  transition={{ duration: 0.6 }}
+  className="bg-white/90 backdrop-blur-md rounded-2xl shadow-xl p-6 grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
+
+    {[
+      {
+        title: "Strong Concepts",
+        icon: <Lightbulb className="text-green-600" />,
+        bg: "bg-green-100",
+      },
+      {
+        title: "Better Performance",
+        icon: <TrendingUp className="text-orange-500" />,
+        bg: "bg-orange-100",
+      },
+      {
+        title: "Individual Attention",
+        icon: <Users className="text-blue-600" />,
+        bg: "bg-blue-100",
+      },
+      {
+        title: "Regular Tests",
+        icon: <Calendar className="text-purple-600" />,
+        bg: "bg-purple-100",
+      },
+      {
+        title: "Bright Future",
+        icon: <Star className="text-red-500" />,
+        bg: "bg-red-100",
+      },
+    ].map((item, index) => (
+      <motion.div
+  initial={{ y: 30, opacity: 0 }}
+  whileInView={{ y: 0, opacity: 1 }}
+ viewport={{ once: false, amount: 0.2 }}
+  transition={{ delay: index * 0.15, duration: 0.5 }}
+  whileHover={{ scale: 1.08 }} key={index} className="hover:scale-105 transition duration-300">
+        
+        {/* Icon */}
+        <div
+          className={`w-12 h-12 mx-auto mb-2 flex items-center justify-center ${item.bg} rounded-xl`}
+        >
+          {item.icon}
+        </div>
+
+        {/* Text */}
+        <p className="text-sm font-semibold leading-tight">
+          {item.title.split(" ").map((word, i) => (
+            <span key={i}>
+              {word}
+              <br />
+            </span>
+          ))}
+        </p>
+
+      </motion.div>
+    ))}
+
+  </motion.div>
+</section>
+      {/* Batches Section */}
+    
+
+<section className="px-6 md:px-16 py-20 bg-gradient-to-br from-blue-50 via-indigo-50 to-blue-100">
+  
+  {/* Heading */}
+  <motion.h2
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: false }}
+    transition={{ duration: 0.6 }}
+    className="text-3xl md:text-4xl font-bold text-center mb-14 text-blue-900"
+  >
+    Our Courses
+  </motion.h2>
+
+  {/* Cards */}
+  <div className="grid md:grid-cols-3 gap-10">
+    {[
+      {
+        title: "Class 1–4",
+        desc: "Basic Maths & Science with fun learning",
+        icon: <BookOpen size={28} />,
+        color: "from-green-400 to-green-600",
+      },
+      {
+        title: "Class 5–7",
+        desc: "Strong foundation in Maths & Science",
+        icon: <Brain size={28} />,
+        color: "from-blue-400 to-blue-600",
+      },
+      {
+        title: "Class 8–10",
+        desc: "Concept clarity + exam preparation",
+        icon: <Target size={28} />,
+        color: "from-purple-400 to-purple-600",
+      },
+    ].map((batch, index) => (
+      
+      <motion.div
+        key={index}
+        initial={{ opacity: 0, y: 60 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.2 }}
+        transition={{ duration: 0.6, delay: index * 0.2 }}
+        whileHover={{ y: -10 }}
+        className="relative group bg-white/80 backdrop-blur-lg p-6 rounded-3xl shadow-lg hover:shadow-2xl transition"
+      >
+
+        {/* Glow Effect */}
+        <div className={`absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-500 bg-gradient-to-r ${batch.color} blur-xl`}></div>
+
+        {/* Content */}
+        <div className="relative z-10">
+
+          {/* Icon */}
+          <div className={`w-14 h-14 flex items-center justify-center rounded-xl mb-4 text-white bg-gradient-to-r ${batch.color}`}>
+            {batch.icon}
+          </div>
+
+          {/* Title */}
+          <h3 className="text-xl font-bold mb-2 text-blue-900">
+            {batch.title}
+          </h3>
+
+          {/* Description */}
+          <p className="text-gray-600 mb-4">
+            {batch.desc}
+          </p>
+
+          {/* CTA */}
+          <motion.button
+            whileHover={{ x: 5 }}
+            className="text-sm text-indigo-600 font-semibold flex items-center gap-1"
+          >
+            Learn More →
+          </motion.button>
+        </div>
+      </motion.div>
+    ))}
+  </div>
+</section>
+      {/* Footer */}
+      <footer className="text-center py-6 bg-white border-t">
+        <p className="text-gray-500">© 2026 C Square Academy</p>
+      </footer>
+    </main>
   );
 }
+
+
