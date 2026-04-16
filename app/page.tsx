@@ -1,73 +1,109 @@
 // app/page.jsx
 "use client";
+import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Lightbulb, TrendingUp, Users, Calendar, Star,MessageCircle,BookOpen, Brain, Target  } from "lucide-react";
+import { Lightbulb, TrendingUp, Users, Calendar, Menu, X , Star,MessageCircle,BookOpen, Brain, Target  } from "lucide-react";
+
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <main className="min-h-screen bg-linear-to-br from-blue-50 to-indigo-100 text-gray-800">
       {/* Navbar */}
      
      <motion.nav
-  initial={{ y: -80, opacity: 0 }}
-  animate={{ y: 0, opacity: 1 }}
-  transition={{ duration: 0.6, ease: "easeOut" }}
-     className="flex justify-between items-center px-4 md:px-8 py-3 md:py-2 bg-white/90 backdrop-blur-md shadow-md fixed w-full z-50">
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="flex justify-between items-center px-4 md:px-8 py-3 md:py-2 bg-white/90 backdrop-blur-md shadow-md fixed w-full z-50"
+      >
+        {/* LOGO + NAME */}
+        <div className="flex items-center gap-3 ml-5">
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.4, delay: 0.3 }}
+            className="w-10 h-10 flex items-center justify-center bg-blue-900 text-white font-bold rounded-lg shadow"
+          >
+            C
+          </motion.div>
 
-  {/* LOGO + NAME */}
-  <div className="flex items-center gap-3 ml-5">
+          <motion.div
+            initial={{ x: -20, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+          >
+            <h1 className="text-lg md:text-3xl font-bold text-blue-900 leading-none">
+              C Square
+            </h1>
+            <p className="text-[10px] md:text-sm text-gray-500 leading-none">
+              Learning Academy
+            </p>
+          </motion.div>
+        </div>
+
+        {/* RIGHT SIDE */}
+        <div className="flex items-center gap-3 md:gap-6">
+          
+          {/* 🔹 Mobile Menu Button */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="md:hidden text-blue-900"
+          >
+            {menuOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
+
+          {/* 🔹 Desktop Menu (UNCHANGED) */}
+          <div className="hidden md:flex items-center gap-6">
+            <a href="https://wa.me/919400815389" target="_blank">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="flex items-center gap-2 bg-green-500 text-white px-6 py-2 rounded-full"
+              >
+                <MessageCircle size={18} />
+                Chat on WhatsApp
+              </motion.button>
+            </a>
+
+            <a href="/enquiry">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-gradient-to-r from-blue-900 to-indigo-600 text-white px-5 py-2 rounded-full"
+              >
+                Enquire
+              </motion.button>
+            </a>
+          </div>
+        </div>
+      </motion.nav>
+
+      {/* 🔽 MOBILE DROPDOWN */}
+      {menuOpen && (
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="md:hidden fixed top-[64px] left-0 w-full bg-white/95 backdrop-blur-md shadow-lg p-5 flex flex-col gap-4 z-40"
+        >
+          <a
+            href="https://wa.me/919400815389"
+            target="_blank"
+            onClick={() => setMenuOpen(false)}
+          >
+            <button className="w-full bg-green-500 text-white py-3 rounded-full">
+              Chat on WhatsApp
+            </button>
+          </a>
+
+          <a href="/enquiry" onClick={() => setMenuOpen(false)}>
+            <button className="w-full bg-blue-900 text-white py-3 rounded-full">
+              Enquire
+            </button>
+          </a>
+        </motion.div>
+      )}
     
-    {/* Logo Box */}
-    <motion.div
-  initial={{ scale: 0 }}
-  animate={{ scale: 1 }}
-  transition={{ duration: 0.4, delay: 0.3 }}
-    className="w-10 h-10 flex items-center justify-center bg-blue-900 text-white font-bold rounded-lg shadow">
-      C
-    </motion.div>
-
-    {/* Academy Name */}
-    <motion.div
-  initial={{ x: -20, opacity: 0 }}
-  animate={{ x: 0, opacity: 1 }}
-  transition={{ duration: 0.5, delay: 0.4 }}
->
-      <h1 className="text-lg md:text-3xl font-bold text-blue-900 leading-none">
-        C Square
-      </h1>
-      <p className="text-[10px] md:text-sm text-gray-500 leading-none">
-        Learning Academy
-      </p>
-    </motion.div>
-  </div>
-
-  {/* MENU */}
-  <motion.div
-  initial={{ x: 50, opacity: 0 }}
-  animate={{ x: 0, opacity: 1 }}
-  transition={{ duration: 0.5, delay: 0.5 }} className="flex items-center gap-2 md:gap-6">
-<a href="https://wa.me/919400815389" target="_blank">
-  <motion.button
-  whileHover={{ scale: 1.05 }}
-  whileTap={{ scale: 0.95 }} className="flex items-center gap-1 md:gap-2 bg-green-500 text-white px-3 md:px-6 py-2 rounded-full text-xs md:text-base">
-    
-    <MessageCircle size={18} />
-    
-    Chat on WhatsApp
-  </motion.button>
-</a>
-
-  {/* BUTTON */}
-  <a href="/enquiry">
-    <motion.button
-  whileHover={{ scale: 1.05 }}
-  whileTap={{ scale: 0.95 }} className="bg-gradient-to-r from-blue-900 to-indigo-600 text-white px-3 md:px-5 py-2 rounded-full text-xs md:text-base">
-      Enquire
-    </motion.button>
-  </a>
-  </motion.div>
-
-</motion.nav>
 
       {/* Hero Section */}
        {/* HERO SECTION */}
@@ -78,12 +114,13 @@ export default function Home() {
 
   {/* Background Image */}
   <div
-    className="absolute inset-0 bg-cover bg-[position:60%_center] md:bg-center"
-    style={{ backgroundImage: "url('/hero.png')" }}
+    className="absolute inset-0 bg-cover bg-[position:60%_center] md:bg-center bg-[url('/hero-mobile.png')] 
+             md:bg-[url('/hero-desktop.png')]"
+  
   ></div>
 
   {/* Overlay */}
-  <div className="absolute inset-0 bg-black/20 md:bg-black/10"></div>
+  <div className="absolute inset-0 bg-black/10"></div>
 
   {/* CONTENT */}
 <motion.div
@@ -98,22 +135,22 @@ export default function Home() {
   transition={{ duration: 0.6, delay: 0.4 }} className="text-3xl md:text-6xl font-bold leading-tight">
 
       {/* Mobile = white | Desktop = colored */}
-      <span className="text-white md:text-blue-900 md:[text-shadow:2px_2px_0px_white] ">
+      <span className="text-white md:text-blue-900 [text-shadow:2px_2px_0px_black] md:[text-shadow:2px_2px_0px_white] ">
         MATHS &
       </span><br />
 
-      <span className="text-white md:text-green-900 md:[text-shadow:2px_2px_0px_white] ">
+      <span className="text-white md:text-green-900 [text-shadow:2px_2px_0px_black] md:[text-shadow:2px_2px_0px_white] ">
         SCIENCE
       </span><br />
 
-      <span className="text-white md:text-blue-900  md:[text-shadow:2px_2px_0px_black] text-lg md:text-3xl">
+      <span className="text-white md:text-blue-900 [text-shadow:2px_2px_0px_black]  md:[text-shadow:2px_2px_0px_black] text-lg md:text-3xl">
         FOUNDATION CLASSES
       </span>
 
     </motion.h1>
 
     {/* Subtext */}
-    <p className="mt-3 text-sm md:text-xl font-semibold text-white md:text-yellow-300  md:[text-shadow:1px_1px_0px_black]">
+    <p className="mt-3 text-sm md:text-xl font-semibold text-white [text-shadow:2px_2px_0px_black] md:text-yellow-300  md:[text-shadow:1px_1px_0px_black]">
       Strong Basics. Bright Futures.
      
     </p>
@@ -141,6 +178,7 @@ export default function Home() {
     </div>
 
     {/* Button */}
+     <div className="flex items-center gap-6">
     <Link href="/enquiry">
       <motion.button
   initial={{ opacity: 0, y: 40 }}
@@ -153,7 +191,18 @@ export default function Home() {
         Enquire Now
       </motion.button>
     </Link>
-      <div className="absolute inset-0 rounded-lg bg-gray-100/20 lg:hidden"></div>
+     <a href="https://wa.me/919400815389" target="_blank">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="mt-5 flex items-center gap-2 text-sm bg-green-500 text-white px-5 py-2.5 rounded-full lg:hidden"
+              >
+                <MessageCircle size={18} />
+                Chat Now
+              </motion.button>
+            </a>
+            </div>
+      
 
   </motion.div>
 
